@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#88413a">
+  <meta name="description" content="Acompanhe suas notas, médias e metas por trimestre no seu boletim pessoal.">
+  <title>Pauta · Meu boletim</title>
+  <link rel="icon" href="pauta.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="boletim.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Ir para o conteúdo</a>
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <a class="brand" href="#visao-geral" aria-label="Pauta, visão geral"><img src="pauta.svg" alt="">Pauta</a>
+      <nav aria-label="Navegação principal">
+        <a href="#visao-geral" data-page="overview"><span data-icon="layout"></span>Visão geral</a>
+        <a href="#desempenho" data-page="performance"><span data-icon="activity"></span>Desempenho</a>
+      </nav>
+      <div class="identity"><span class="year"><span data-icon="calendar"></span>Ano letivo 2026</span><span class="avatar" aria-label="Samuel Fernando">SF</span></div>
+    </div>
+  </header>
+  <main class="shell" id="main" tabindex="-1">
+    <section class="page-heading">
+      <div><h1 id="page-title">Meu boletim</h1><p id="page-intro">Acompanhe suas notas e sua evolução ao longo do ano.</p></div>
+      <button class="primary" type="button" id="new-grade"><span data-icon="plus"></span>Lançar nota</button>
+    </section>
+    <div id="overview">
+      <section class="summary-grid" aria-label="Resumo do ano">
+        <article class="hero panel">
+          <div class="hero-content">
+            <div class="hero-label"><span class="hero-icon" data-icon="cap"></span>Média geral</div>
+            <div class="hero-score"><strong id="general-mean">—</strong><span>/ 10</span></div>
+            <div class="hero-delta" id="hero-delta"></div>
+          </div>
+          <figure class="campus">
+            <img src="escola-joao-xxiii.webp" width="1426" height="800" alt="Fachada da escola, com paredes creme e colunas vermelho-telha.">
+            <figcaption><strong>E.E.B. João XXIII</strong><span>Maravilha, SC</span></figcaption>
+          </figure>
+        </article>
+        <article class="chart-panel panel">
+          <div class="chart-heading"><h2>Evolução trimestral</h2><button class="target-tag" type="button" data-goal title="Alterar meta"><i></i><span id="target-label">Meta 7,00</span></button></div>
+          <div id="chart"></div>
+        </article>
+      </section>
+      <section class="subjects" aria-labelledby="subjects-title">
+        <div class="section-head"><div class="title-line"><h2 id="subjects-title">Minhas disciplinas</h2><span class="count" id="subject-count"></span></div>
+          <label class="search"><span data-icon="search"></span><input id="search" type="search" aria-label="Buscar disciplina" placeholder="Buscar disciplina..."></label>
+        </div>
+        <div class="filter-row" role="group" aria-label="Filtrar por situação">
+          <button type="button" data-filter="all" aria-pressed="true">Todas</button>
+          <button type="button" data-filter="ok" aria-pressed="false"><i class="dot on-target"></i>Na meta</button>
+          <button type="button" data-filter="attention" aria-pressed="false"><i class="dot needs-attention"></i>Atenção</button>
+        </div>
+        <div class="cards-grid" id="cards"></div>
+      </section>
+    </div>
+    <section id="performance" hidden aria-label="Desempenho por disciplina"></section>
+  </main>
+  <dialog id="dialog" aria-labelledby="dialog-title"><div id="dialog-body"></div></dialog>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <noscript>Ative o JavaScript para lançar notas e calcular as médias.</noscript>
+</body>
+</html>
