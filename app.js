@@ -1,6 +1,8 @@
 'use strict';
 const {subjects,initialState,isValidState,mean,termMean,summary,overview,termTarget,nextGrade,parseGrade} = Pauta;
 const icons = {
+  moon:'<path d="M20.8 13.4A8.7 8.7 0 0 1 10.6 3.2a8.9 8.9 0 1 0 10.2 10.2Z"/>',
+  sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>',
   layout:'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
   activity:'<path d="M3 3v17h18M7 15l4-5 3 2 6-7"/>',
   calendar:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18"/>',
@@ -24,7 +26,7 @@ const icons = {
   target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
   sliders:'<path d="M4 7h9m4 0h3M4 17h3m4 0h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>'
 };
-const svg = key => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(icons[key]||'')+'</svg>';
+const svg = key => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" class="ui-icon" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(icons[key]||'')+'</svg>';
 document.querySelectorAll('[data-icon]').forEach(el=>{el.innerHTML=svg(el.dataset.icon)});
 const $ = selector => document.querySelector(selector);
 const escapeHtml = value => String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -89,7 +91,7 @@ function renderHero(){
   $('#hero-delta').innerHTML=diff===null ? 'Média das disciplinas com notas' :
     '<span class="gain">'+svg(diff>=0?'trend':'down')+(diff>=0?'+':'−')+format(Math.abs(diff))+'</span><span>do '+(prev+1)+'º ao '+(last+1)+'º trimestre'+sample+'</span>';
   const grid=[0,5,10].map(t=>'<div class="gridline" style="bottom:'+t*10+'%"><span>'+t+'</span></div>').join('');
-  const bars=stats.terms.map((v,i)=>'<div class="bar-lane"><div class="bar '+(v===null?'missing':i===last?'latest':'')+'" style="--value:'+((v??0)*10)+'%"><span class="bar-value">'+format(v)+'</span></div><span class="bar-caption">'+fullTerm(i)+'</span></div>').join('');
+  const bars=stats.terms.map((v,i)=>'<div class="bar-lane"><div class="bar '+(v===null?'missing':i===last?'latest':'')+'" style="--value:'+((v??0)*10)+'%"><span class="bar-value">'+format(v)+'</span></div><span class="bar-caption"><span class="full-term">'+fullTerm(i)+'</span><span class="short-term">'+shortTerm(i)+'</span></span></div>').join('');
   const alt=stats.terms.map((v,i)=>fullTerm(i)+', '+(v===null?'sem notas':format(v))).join('. ');
   $('#chart').innerHTML='<div class="chart-wrap" role="img" aria-label="'+alt+'. Meta '+format(state.goal)+'"><div class="plot">'+grid+'<div class="bars">'+bars+'</div><div class="goal-line" style="bottom:'+state.goal*10+'%"></div></div></div>';
 }

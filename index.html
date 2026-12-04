@@ -7,6 +7,7 @@
   <meta name="description" content="Acompanhe suas notas, médias e metas por trimestre no seu boletim pessoal.">
   <title>Pauta · Meu boletim</title>
   <link rel="icon" href="pauta.svg" type="image/svg+xml">
+  <script src="tema.js"></script>
   <link rel="stylesheet" href="style.css">
   <script defer src="boletim.js"></script>
   <script defer src="app.js"></script>
@@ -20,7 +21,14 @@
         <a href="#visao-geral" data-page="overview"><span data-icon="layout"></span>Visão geral</a>
         <a href="#desempenho" data-page="performance"><span data-icon="activity"></span>Desempenho</a>
       </nav>
-      <div class="identity"><span class="year"><span data-icon="calendar"></span>Ano letivo 2026</span><span class="avatar" aria-label="Samuel Fernando">SF</span></div>
+      <div class="identity">
+        <span class="year"><span data-icon="calendar"></span><span><span class="year-prefix">Ano letivo </span>2026</span></span>
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Modo escuro" aria-pressed="false" title="Ativar modo escuro">
+          <span class="theme-icon icon-moon" data-icon="moon" aria-hidden="true"></span>
+          <span class="theme-icon icon-sun" data-icon="sun" aria-hidden="true"></span>
+        </button>
+        <span class="avatar" aria-label="Samuel Fernando">SF</span>
+      </div>
     </div>
   </header>
   <main class="shell" id="main" tabindex="-1">
@@ -37,7 +45,7 @@
             <div class="hero-delta" id="hero-delta"></div>
           </div>
           <figure class="campus">
-            <img src="escola-joao-xxiii.webp" width="1426" height="800" alt="Fachada da escola, com paredes creme e colunas vermelho-telha.">
+            <div class="campus-photo"><img src="escola-joao-xxiii.webp" width="1426" height="800" alt="Fachada da escola, com paredes creme e colunas vermelho-telha."></div>
             <figcaption><strong>E.E.B. João XXIII</strong><span>Maravilha, SC</span></figcaption>
           </figure>
         </article>
